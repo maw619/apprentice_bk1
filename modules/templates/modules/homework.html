@@ -1,0 +1,121 @@
+{% extends 'modules/base.html' %}
+
+{% block title %}Homework · Electrician Apprentice Course{% endblock %}
+
+{% block body %}
+<header>
+  <div class="wrap">
+    <h1>Electrician Apprentice Course</h1>
+    <p>Period 1 online lesson homework, live and upcoming.</p>
+    {% include 'modules/_nav_tabs.html' with active_tab='homework' %}
+  </div>
+</header>
+
+<main class="hw-main">
+  {% if current %}
+  <div class="panel">
+    <span class="screw tl"></span><span class="screw tr"></span>
+    <span class="screw bl"></span><span class="screw br"></span>
+
+    <div class="panel-plate">
+      <span>PERIOD 1 · HOMEWORK PANEL</span>
+      <span class="panel-plate-meta">{{ today|date:"M j, Y" }}</span>
+    </div>
+
+    {# ── Tripped-off breakers: completed sessions, oldest first ── #}
+    {% if past %}
+    <div class="branch-label completed-label">COMPLETED · PAST HOMEWORK &amp; SYLLABUS</div>
+    <div class="branch-rows completed-rows">
+      {% for s in past %}
+      {% include 'modules/_breaker.html' with completed=True %}
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {# ── Main breaker: the live session ── #}
+    <section id="current-session" class="main-breaker{% if current.is_live %} live{% endif %}">
+      <div class="main-head">
+        <div class="handle big on" aria-hidden="true"><span class="nub"></span></div>
+        <div class="main-title">
+          <div class="main-kicker">
+            <span class="lamp{% if current.is_live %} on{% endif %}"></span>
+            {% if current.is_live %}CURRENT HOMEWORK{% else %}NEXT UP · STARTS {{ current.start_date|date:"M j"|upper }}{% endif %}
+          </div>
+          <h2>Session {{ current.number }}</h2>
+          <div class="main-dates">
+            {% if current.due_date %}Due at class on {{ current.due_date|date:"l, M j" }}{% if current.due_tentative %}*{% endif %}
+            {% else %}Class on {{ current.start_date|date:"l, M j" }}{% if current.start_tentative %}*{% endif %}{% endif %}
+          </div>
+        </div>
+        {% if current.due_date %}
+        <div class="countdown" aria-label="{{ current.days_left }} days until due">
+          <span class="countdown-num">{{ current.days_left }}</span>
+          <span class="countdown-unit">day{{ current.days_left|pluralize }} left</span>
+        </div>
+        {% endif %}
+      </div>
+
+      {% if current.lesson_list %}
+      <ol class="circuit-list">
+        {% for l in current.lesson_list %}
+        <li class="circuit wire-{{ l.color }}">
+          <span class="wire" aria-hidden="true"></span>
+          <span class="circuit-text">
+            <span class="circuit-course">{{ l.course }}{% if l.lesson_number %} · Lesson {{ l.lesson_number }}{% endif %}</span>
+            <span class="circuit-title">{{ l.title }}</span>
+          </span>
+          {% if current.due_date %}<span class="circuit-due">Due {{ current.due_date|date:"D M j" }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+      {% for t in current.tests %}{% include 'modules/_block_test.html' %}{% endfor %}
+      {% include 'modules/_syllabus.html' with syl=current.syllabus %}
+      {% if current.note %}<p class="breaker-note">{{ current.note }}</p>{% endif %}
+
+      <div class="meter">
+        <div class="meter-label">
+          <span>Session {{ current.number }} of {{ total_sessions }}</span>
+          <span>{{ progress_pct }}% through the period</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" style="width: {{ progress_pct }}%"></div></div>
+      </div>
+    </section>
+
+    {# ── Branch breakers: upcoming sessions ── #}
+    {% if upcoming %}
+    <div class="branch-label">UPCOMING · TAP A BREAKER TO SEE ITS LESSONS</div>
+    <div class="branch-rows">
+      {% for s in upcoming %}
+      {% include 'modules/_breaker.html' %}
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if legend %}
+    <div class="legend">
+      {% for name, color in legend %}
+      <span class="legend-item"><span class="dot wire-{{ color }}"></span>{{ name }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <p class="panel-foot">* tentative date. Confirm against the official calendar.</p>
+  </div>
+  {% else %}
+  <div class="empty-notice">
+    <p>No upcoming homework. Load a schedule with:</p>
+    <p><code>py manage.py import_homework</code></p>
+  </div>
+  {% endif %}
+</main>
+{% if past and current %}
+<script>
+  // Completed sessions sit above the current one: open the page on the current
+  // session, so scrolling up reveals past homework.
+  if (!location.hash) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    document.getElementById('current-session').scrollIntoView({ block: 'start' });
+  }
+</script>
+{% endif %}
+{% endblock %}

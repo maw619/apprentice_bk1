@@ -1,0 +1,32 @@
+{% extends 'modules/base.html' %}
+
+{% block title %}Electrician Apprentice Course{% endblock %}
+
+{% block body %}
+<header>
+  <div class="wrap">
+    <h1>Electrician Apprentice Course</h1>
+    <p>Select a course below to study and practice quizzes.</p>
+    {% include 'modules/_nav_tabs.html' with active_tab='courses' %}
+  </div>
+</header>
+
+<main class="home-main">
+  {% if modules %}
+  <div class="module-grid">
+    {% for module in modules %}
+    <a href="{% url 'quiz' module.number %}" class="module-card">
+      <div class="module-number">Course {{ module.number }}</div>
+      <h2>{{ module.title }}</h2>
+      {% if module.description %}<p>{{ module.description }}</p>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-notice">
+    <p>No courses loaded yet. Run the import command to get started:</p>
+    <p><code>py manage.py import_module1</code></p>
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,232 @@
+<div class="study-guide">
+<h2>Lesson 2 Spotlight — Series Circuits</h2>
+<p class="spotlight-intro">Study notes for the lesson's 4 learning objectives, plus a quick-reference card at the end. Green “On the quiz” lines are answers the practice quiz confirms.</p>
+
+<!-- 1 -->
+<article class="spotlight-item">
+<h3>1. Identify the specific electrical symbol and diagram type</h3>
+<p>Circuits are drawn two main ways:</p>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Diagram type</th><th>What it shows</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td><strong>Schematic</strong></td><td>Components drawn as standard <em>symbols</em>, connected by straight lines</td><td>Understanding how the circuit works and tracing the current path</td></tr>
+<tr><td><strong>Pictorial</strong> (or <strong>component</strong>)</td><td>Components drawn as they would <em>actually appear</em></td><td>Recognizing the real parts and how they're physically connected</td></tr>
+</tbody></table></div>
+<p><strong>Common schematic symbols:</strong></p>
+<div class="sg-symbols">
+<figure class="sg-sym"><svg viewBox="0 0 120 60" role="img" aria-label="Battery symbol"><path class="sg-line" d="M8 30 H50 M80 30 H112"/><line class="sg-line" x1="50" y1="12" x2="50" y2="48"/><line class="sg-line sg-thick" x1="60" y1="21" x2="60" y2="39"/><line class="sg-line" x1="70" y1="12" x2="70" y2="48"/><line class="sg-line sg-thick" x1="80" y1="21" x2="80" y2="39"/><text class="sg-text sg-bold" x="38" y="18" text-anchor="middle">+</text><text class="sg-text sg-bold" x="93" y="20" text-anchor="middle">−</text></svg><figcaption>Battery</figcaption></figure>
+<figure class="sg-sym"><svg viewBox="0 0 120 60" role="img" aria-label="Switch symbol, shown open"><path class="sg-line" d="M8 30 H38 M82 30 H112"/><circle class="sg-dot" cx="40" cy="30" r="4"/><circle class="sg-dot" cx="80" cy="30" r="4"/><line class="sg-line" x1="40" y1="30" x2="76" y2="14"/></svg><figcaption>Switch (open)</figcaption></figure>
+<figure class="sg-sym"><svg viewBox="0 0 120 60" role="img" aria-label="Fuse symbol, an S-shaped curve between two dots"><path class="sg-line" d="M8 30 H34 M86 30 H112"/><circle class="sg-dot" cx="34" cy="30" r="3.5"/><circle class="sg-dot" cx="86" cy="30" r="3.5"/><path class="sg-line" d="M34 30 C40 4, 56 4, 60 30 S80 56, 86 30"/></svg><figcaption>Fuse</figcaption></figure>
+<figure class="sg-sym"><svg viewBox="0 0 120 60" role="img" aria-label="Resistor symbol, a zigzag"><polyline class="sg-line" points="8,30 30,30 35,18 45,42 55,18 65,42 75,18 85,42 90,30 112,30"/></svg><figcaption>Resistor / load</figcaption></figure>
+<figure class="sg-sym"><svg viewBox="0 0 120 60" role="img" aria-label="Lamp symbol, a circle with a filament loop"><circle class="sg-line" cx="60" cy="30" r="24"/><path class="sg-line" d="M8 44 H44 L48 38 H52 M68 38 H72 L76 44 H112"/><path class="sg-line" d="M52 38 C50 26, 56 14, 60 10 C64 14, 70 26, 68 38"/></svg><figcaption>Lamp</figcaption></figure>
+<figure class="sg-sym"><svg viewBox="0 0 120 60" role="img" aria-label="Voltmeter symbol, a circle with V and two probe leads"><circle class="sg-line" cx="60" cy="24" r="17"/><text class="sg-text sg-bold" x="60" y="30" text-anchor="middle">V</text><path class="sg-line" d="M43 24 H20 V50 M77 24 H100 V50"/><path class="sg-fill" d="M15 46 L25 46 L20 56 Z M95 46 L105 46 L100 56 Z"/></svg><figcaption>Voltmeter</figcaption></figure>
+<figure class="sg-sym"><svg viewBox="0 0 120 60" role="img" aria-label="Ammeter symbol, a circle with A in line with the wire"><path class="sg-line" d="M8 30 H42 M78 30 H112"/><circle class="sg-line" cx="60" cy="30" r="18"/><text class="sg-text sg-bold" x="60" y="36" text-anchor="middle">A</text></svg><figcaption>Ammeter</figcaption></figure>
+<figure class="sg-sym"><svg viewBox="0 0 120 60" role="img" aria-label="Variable resistor symbol, a zigzag with an arrow pointing at it"><polyline class="sg-line" points="8,36 30,36 35,24 45,48 55,24 65,48 75,24 85,48 90,36 112,36"/><path class="sg-line" d="M60 4 V16"/><path class="sg-fill" d="M54 14 L66 14 L60 24 Z"/></svg><figcaption>Variable resistor</figcaption></figure>
+</div>
+<p>Practice reading a schematic: in this circuit, <strong>A</strong> = battery, <strong>B</strong> = switch, <strong>C</strong> = fuse, <strong>D</strong> = voltmeter, <strong>E</strong> = resistor.</p>
+<figure class="sg-fig sg-photo"><img src="/static/modules/img/dc2_symbols_circuit.png" alt="Schematic with battery A, switch B, fuse C, voltmeter D and resistor E" loading="lazy" width="390" height="225"></figure>
+<p class="answer"><strong>On the quiz:</strong> Symbols-only drawing = <em>schematic</em>. Drawn as the parts actually appear = <em>pictorial / component</em>. In the A–E circuit, the resistor (load) is <em>E</em> and the fuse is <em>C</em>.</p>
+</article>
+
+<!-- 2 -->
+<article class="spotlight-item">
+<h3>2. Categorize the type and construction of standard resistors, including resistance value, wattage rating, and tolerance</h3>
+<p>Resistors come in two general types: <strong>fixed</strong> (one set value) and <strong>variable</strong> (value can be changed).</p>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Fixed resistor</th><th>Construction</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Composition carbon</td><td>Carbon powder mixed with a binder, molded into a body</td><td>Cheap, common, less precise</td></tr>
+<tr><td>Carbon film</td><td>Thin carbon layer on a ceramic core</td><td>Better tolerance than composition</td></tr>
+<tr><td>Metal film / metal glaze</td><td>Thin metal (or metal-and-glass) layer on a ceramic core</td><td>Precise, stable</td></tr>
+<tr><td><strong>Wire-wound</strong></td><td>Resistance wire wound around a ceramic core</td><td><strong>Withstands more heat than any other type</strong>, so used for high power</td></tr>
+</tbody></table></div>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Variable resistor</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><td><strong>Potentiometer</strong></td><td>3 terminals. A movable contact (wiper), adjusted by turning a shaft or stem, slides along the resistance (e.g. a volume knob)</td></tr>
+<tr><td><strong>Rheostat</strong></td><td>2 terminals. Used in series with a load to control current</td></tr>
+<tr><td><strong>Tapped</strong></td><td>Fixed connection points (taps) along the body give several set values</td></tr>
+</tbody></table></div>
+
+<p><strong>Resistance value — the color code.</strong> On a 4-band resistor, bands 1 and 2 are digits, band 3 is the multiplier, band 4 is the tolerance.</p>
+<figure class="sg-fig">
+<svg viewBox="0 0 360 130" role="img" aria-labelledby="s2BandsT">
+<title id="s2BandsT">Resistor with yellow, violet, red and gold bands: 4, 7, times 100, plus or minus 5 percent, equals 4,700 ohms</title>
+<line class="sg-line" x1="10" y1="50" x2="80" y2="50"/><line class="sg-line" x1="280" y1="50" x2="350" y2="50"/>
+<rect x="80" y="28" width="200" height="44" rx="18" fill="#e3cfa2" stroke="#9c8357" stroke-width="1.5"/>
+<rect x="108" y="28" width="14" height="44" fill="#e8c21a"/>
+<rect x="134" y="28" width="14" height="44" fill="#7b3fc4"/>
+<rect x="160" y="28" width="14" height="44" fill="#d23a2e"/>
+<rect x="240" y="28" width="14" height="44" fill="#c9a43a"/>
+<text class="sg-text sg-small sg-bold" x="115" y="92" text-anchor="middle">4</text>
+<text class="sg-text sg-small sg-bold" x="141" y="92" text-anchor="middle">7</text>
+<text class="sg-text sg-small sg-bold" x="167" y="92" text-anchor="middle">× 100</text>
+<text class="sg-text sg-small sg-bold" x="247" y="92" text-anchor="middle">± 5%</text>
+<text class="sg-text sg-small" x="115" y="108" text-anchor="middle">1st</text>
+<text class="sg-text sg-small" x="141" y="108" text-anchor="middle">2nd</text>
+<text class="sg-text sg-small" x="167" y="108" text-anchor="middle">mult.</text>
+<text class="sg-text sg-small" x="247" y="108" text-anchor="middle">tol.</text>
+<text class="sg-accent-text sg-bold" x="180" y="18" text-anchor="middle">47 × 100 = 4,700 Ω ± 5%</text>
+</svg>
+<figcaption>Yellow-violet-red-gold = 4,700 Ω (4.7 kΩ). At ±5% it's acceptable from 4,465 to 4,935 Ω.</figcaption>
+</figure>
+<div class="sg-table-wrap"><table class="sg-table sg-colors">
+<thead><tr><th>Color</th><th>Digit</th><th>Multiplier</th><th>Tolerance</th></tr></thead>
+<tbody>
+<tr><td><span class="sg-swatch" style="background:#111"></span>Black</td><td>0</td><td>× 1</td><td></td></tr>
+<tr><td><span class="sg-swatch" style="background:#8a5a2b"></span>Brown</td><td>1</td><td>× 10</td><td>± 1%</td></tr>
+<tr><td><span class="sg-swatch" style="background:#d23a2e"></span>Red</td><td>2</td><td>× 100</td><td>± 2%</td></tr>
+<tr><td><span class="sg-swatch" style="background:#f08c2e"></span>Orange</td><td>3</td><td>× 1,000</td><td></td></tr>
+<tr><td><span class="sg-swatch" style="background:#e8c21a"></span>Yellow</td><td>4</td><td>× 10,000</td><td></td></tr>
+<tr><td><span class="sg-swatch" style="background:#2fa35a"></span>Green</td><td>5</td><td>× 100,000</td><td></td></tr>
+<tr><td><span class="sg-swatch" style="background:#2f6fdb"></span>Blue</td><td>6</td><td>× 1,000,000</td><td></td></tr>
+<tr><td><span class="sg-swatch" style="background:#7b3fc4"></span>Violet</td><td>7</td><td></td><td></td></tr>
+<tr><td><span class="sg-swatch" style="background:#8a93a3"></span>Gray</td><td>8</td><td></td><td></td></tr>
+<tr><td><span class="sg-swatch" style="background:#fff"></span>White</td><td>9</td><td></td><td></td></tr>
+<tr><td><span class="sg-swatch" style="background:#c9a43a"></span>Gold</td><td></td><td>× 0.1</td><td>± 5%</td></tr>
+<tr><td><span class="sg-swatch" style="background:#c0c4cc"></span>Silver</td><td></td><td>× 0.01</td><td>± 10%</td></tr>
+<tr><td>No band</td><td></td><td></td><td>± 20%</td></tr>
+</tbody></table></div>
+<p class="sg-tip">Memory aid for 0–9: <strong>B</strong>ig <strong>B</strong>oys <strong>R</strong>ace <strong>O</strong>ur <strong>Y</strong>oung <strong>G</strong>irls <strong>B</strong>ut <strong>V</strong>iolet <strong>G</strong>enerally <strong>W</strong>ins.</p>
+<p><strong>Wattage (power) rating</strong> is how much power the resistor can safely turn into heat. It is <em>not</em> printed in the color code: a physically larger resistor can dissipate more heat. Common ratings are ⅛, ¼, ½, 1 and 2 W. The rating must be higher than the power the resistor actually dissipates (P = I² × R); a common rule of thumb is to pick at least double.</p>
+<p><strong>Tolerance</strong> is how far the actual resistance may be from the stated value. A 100 Ω ±10% resistor can measure anywhere from 90 to 110 Ω.</p>
+<p class="answer"><strong>On the quiz:</strong> A resistor with a movable contact adjusted by turning a shaft or stem is a <em>variable</em> resistor. The two general types are fixed and <em>variable</em>. The fixed resistor that withstands the most heat is <em>wire-wound</em>.</p>
+</article>
+
+<!-- 3 -->
+<article class="spotlight-item">
+<h3>3. Recognize a series DC circuit</h3>
+<p>A <strong>series circuit</strong> has <strong>only one path</strong> for current. Every component is connected end-to-end, so the same current flows through all of them.</p>
+<figure class="sg-fig">
+<svg viewBox="0 0 340 190" role="img" aria-labelledby="s2SeriesT">
+<title id="s2SeriesT">Series circuit with three resistors and three ammeters at different points, all reading 2 amps</title>
+<path class="sg-line" d="M40 40 H93 M133 40 H170 M230 40 H300 V70 M300 120 V150 H270 M230 150 H220 M180 150 H40 V108 M40 92 V40"/>
+<line class="sg-line" x1="24" y1="92" x2="56" y2="92"/><line class="sg-line sg-thick" x1="31" y1="108" x2="49" y2="108"/>
+<polyline class="sg-line" points="170,40 175,30 185,50 195,30 205,50 215,30 225,50 230,40"/>
+<polyline class="sg-line" points="300,70 310,75 290,83 310,91 290,99 310,107 290,115 300,120"/>
+<polyline class="sg-line" points="180,150 185,140 191,160 197,140 203,160 209,140 215,160 220,150"/>
+<text class="sg-text sg-small" x="200" y="22" text-anchor="middle">R₁</text>
+<text class="sg-text sg-small" x="318" y="99">R₂</text>
+<text class="sg-text sg-small" x="200" y="178" text-anchor="middle">R₃</text>
+<circle class="sg-meter" cx="113" cy="40" r="20"/><text class="sg-meter-text" x="113" y="46" text-anchor="middle">A</text>
+<circle class="sg-meter" cx="250" cy="150" r="20"/><text class="sg-meter-text" x="250" y="156" text-anchor="middle">A</text>
+<text class="sg-accent-text sg-bold" x="113" y="76" text-anchor="middle">2 A</text>
+<text class="sg-accent-text sg-bold" x="250" y="122" text-anchor="middle">2 A</text>
+<text class="sg-text sg-small" x="64" y="104">Eₜ</text>
+</svg>
+<figcaption>Wherever you measure in a series circuit, the current is the same.</figcaption>
+</figure>
+<p><strong>How to recognize one:</strong></p>
+<ul>
+<li>You can trace from the source, through every component, and back to the source <strong>without ever reaching a split</strong>.</li>
+<li>Current is the <strong>same everywhere</strong>, including the supply and return paths.</li>
+<li>The source voltage is <strong>divided</strong> among the loads (each has a voltage drop).</li>
+<li><strong>An open anywhere stops all current.</strong> A blown fuse, open switch, or one burned-out lamp turns everything off (like old-style holiday light strings).</li>
+<li>Adding another resistor in series <strong>increases</strong> total resistance and <strong>decreases</strong> current.</li>
+</ul>
+<p class="answer"><strong>On the quiz:</strong> Only one path for current = <em>series</em>. Current measured anywhere equals the current in the supply and return path = <em>series</em>. True statement: “The current is the same wherever it is measured in the circuit.”</p>
+</article>
+
+<!-- 4 -->
+<article class="spotlight-item">
+<h3>4. Determine the component and total values for a series circuit</h3>
+<p>The four series rules:</p>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Quantity</th><th>Series rule</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td>Voltage</td><td class="sg-mono">Eₜ = E₁ + E₂ + E₃ + … Eₙ</td><td>Voltage drops <strong>add</strong> up to the source voltage</td></tr>
+<tr><td>Current</td><td class="sg-mono">Iₜ = I₁ = I₂ = I₃ = … Iₙ</td><td>Current is the <strong>same</strong> everywhere</td></tr>
+<tr><td>Resistance</td><td class="sg-mono">Rₜ = R₁ + R₂ + R₃ + … Rₙ</td><td>Resistances <strong>add</strong></td></tr>
+<tr><td>Power</td><td class="sg-mono">Pₜ = P₁ + P₂ + P₃ + … Pₙ</td><td>Wattages <strong>add</strong></td></tr>
+</tbody></table></div>
+<p>Use Ohm's Law with <em>matching</em> values: totals with totals (Eₜ = Iₜ × Rₜ), and each component with its own values (E₁ = I₁ × R₁).</p>
+
+<h4>Worked example — solve the whole circuit</h4>
+<figure class="sg-fig">
+<svg viewBox="0 0 320 170" role="img" aria-labelledby="s2ExT">
+<title id="s2ExT">Series circuit: 120 volt source with R1 10 ohms, R2 20 ohms and R3 30 ohms</title>
+<path class="sg-line" d="M40 30 H130 M190 30 H270 V60 M270 110 V140 H190 M130 140 H40 V93 M40 77 V30"/>
+<line class="sg-line" x1="24" y1="77" x2="56" y2="77"/><line class="sg-line sg-thick" x1="31" y1="93" x2="49" y2="93"/>
+<polyline class="sg-line" points="130,30 135,20 145,40 155,20 165,40 175,20 185,40 190,30"/>
+<polyline class="sg-line" points="270,60 280,65 260,73 280,81 260,89 280,97 260,105 270,110"/>
+<polyline class="sg-line" points="130,140 135,130 145,150 155,130 165,150 175,130 185,150 190,140"/>
+<text class="sg-text sg-small sg-bold" x="160" y="60" text-anchor="middle">R₁ = 10 Ω</text>
+<text class="sg-text sg-small sg-bold" x="250" y="89" text-anchor="end">R₂ = 20 Ω</text>
+<text class="sg-text sg-small sg-bold" x="160" y="122" text-anchor="middle">R₃ = 30 Ω</text>
+<text class="sg-text sg-bold" x="62" y="90">120 V</text>
+</svg>
+</figure>
+<ol class="sg-worked">
+<li><strong>Total resistance:</strong> Rₜ = 10 + 20 + 30 = <strong>60 Ω</strong></li>
+<li><strong>Total current:</strong> Iₜ = Eₜ ÷ Rₜ = 120 V ÷ 60 Ω = <strong>2 A</strong> — and the same 2 A flows through every resistor</li>
+<li><strong>Each voltage drop:</strong> E₁ = 2 × 10 = <strong>20 V</strong>, E₂ = 2 × 20 = <strong>40 V</strong>, E₃ = 2 × 30 = <strong>60 V</strong></li>
+<li><strong>Check:</strong> 20 + 40 + 60 = 120 V ✓</li>
+<li><strong>Power:</strong> P₁ = 20 × 2 = 40 W, P₂ = 40 × 2 = 80 W, P₃ = 60 × 2 = 120 W; Pₜ = 40 + 80 + 120 = <strong>240 W</strong> (= 120 V × 2 A ✓)</li>
+</ol>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th></th><th>R (Ω)</th><th>I (A)</th><th>E (V)</th><th>P (W)</th></tr></thead>
+<tbody>
+<tr><th>R₁</th><td>10</td><td>2</td><td>20</td><td>40</td></tr>
+<tr><th>R₂</th><td>20</td><td>2</td><td>40</td><td>80</td></tr>
+<tr><th>R₃</th><td>30</td><td>2</td><td>60</td><td>120</td></tr>
+<tr class="sg-row-base"><th>Total</th><td>60</td><td>2</td><td>120</td><td>240</td></tr>
+</tbody></table></div>
+<p class="sg-tip">The <strong>biggest resistor gets the biggest voltage drop</strong> and uses the most power, because the current is the same through all of them.</p>
+
+<h4>The “missing piece” method (used on the quiz)</h4>
+<p>When you're given Eₜ, some voltage drops, and one resistor, find the missing voltage, then the current, then whatever is asked. Example: Eₜ = 233 V, E₁ = 33 V, E₃ = 24 V, R₂ = 137 Ω — find R₁.</p>
+<ol class="sg-worked">
+<li><strong>Missing voltage:</strong> E₂ = Eₜ − E₁ − E₃ = 233 − 33 − 24 = 176 V</li>
+<li><strong>Current through the known resistor:</strong> I₂ = E₂ ÷ R₂ = 176 ÷ 137 ≈ 1.2847 A</li>
+<li><strong>Series current is the same:</strong> Iₜ = I₁ = I₂ ≈ 1.2847 A</li>
+<li><strong>Answer:</strong> R₁ = E₁ ÷ I₁ = 33 ÷ 1.2847 ≈ <strong>25.7 Ω</strong></li>
+</ol>
+<p class="sg-tip">Keep the full decimal on your calculator until the last step, then round as the question asks.</p>
+
+<h4>Putting it together — sizing a resistor for a lamp</h4>
+<figure class="sg-fig">
+<svg viewBox="0 0 320 170" role="img" aria-labelledby="s2LampT">
+<title id="s2LampT">9 volt battery in series with resistor R1 and a lamp rated 4 volts and 0.5 watts</title>
+<path class="sg-line" d="M40 30 H270 V45 M270 95 V105 M270 145 V150 H40 V93 M40 77 V30"/>
+<line class="sg-line" x1="24" y1="77" x2="56" y2="77"/><line class="sg-line sg-thick" x1="31" y1="93" x2="49" y2="93"/>
+<polyline class="sg-line" points="270,45 280,50 260,58 280,66 260,74 280,82 260,90 270,95"/>
+<circle class="sg-line" cx="270" cy="125" r="20"/>
+<path class="sg-line" d="M262 133 C260 124, 266 114, 270 110 C274 114, 280 124, 278 133"/>
+<text class="sg-text sg-bold" x="62" y="90">9 V</text>
+<text class="sg-text sg-small sg-bold" x="250" y="74" text-anchor="end">R₁ = ?</text>
+<text class="sg-text sg-small sg-bold" x="244" y="122" text-anchor="end">Lamp: 4 V,</text>
+<text class="sg-text sg-small sg-bold" x="244" y="138" text-anchor="end">0.5 W</text>
+</svg>
+</figure>
+<ol class="sg-worked">
+<li><strong>Lamp current:</strong> I = P ÷ E = 0.5 W ÷ 4 V = 0.125 A (same current through R₁)</li>
+<li><strong>R₁ must drop the rest:</strong> E₁ = 9 V − 4 V = 5 V</li>
+<li><strong>R₁ value:</strong> R₁ = 5 V ÷ 0.125 A = <strong>40 Ω</strong></li>
+<li><strong>R₁ wattage:</strong> P = 5 V × 0.125 A = 0.625 W, so a ½ W resistor is too small. Use a <strong>1 W</strong> (or larger) resistor.</li>
+</ol>
+<p class="answer"><strong>On the quiz:</strong> Rₜ = <em>Eₜ ÷ Iₜ</em>. Total voltage: <em>Eₜ = E₁ + E₂ + E₃ + … Eₙ</em>. The three basic series formulas are the E, I and R rules above (currents do <em>not</em> add in series). Voltage drops are <em>added</em>; component wattages are <em>added</em> to get <em>total power</em>. The R equation solves for total <em>resistance</em>; the I equation for total <em>current</em>.</p>
+<p class="answer"><strong>Quiz numbers:</strong> E₂ = 90 − 14 − 31 = <em>45 V</em>; E₂ = 106 − 6 − 18 = <em>82 V</em>; R₁ = 111 − 22 − 12 − 29 = <em>48 Ω</em>; R₁ = 211 − 40 − 7 − 18 = <em>146 Ω</em>; Iₜ = 132 V ÷ 422 Ω ≈ <em>0.31 A</em>; Iₜ = 181 V ÷ 349 Ω ≈ <em>0.52 A</em>; R₁ ≈ <em>25.7 Ω</em> and <em>37.2 Ω</em>.</p>
+</article>
+
+<!-- 5 -->
+<article class="spotlight-item">
+<h3>5. Quick reference</h3>
+<div class="sg-table-wrap"><table class="sg-table">
+<tbody>
+<tr><th>Schematic</th><td>Drawing that uses symbols</td></tr>
+<tr><th>Pictorial / component</th><td>Drawing that shows parts as they actually look</td></tr>
+<tr><th>Fixed resistor</th><td>One set resistance value</td></tr>
+<tr><th>Variable resistor</th><td>Adjustable value; movable contact turned by a shaft or stem</td></tr>
+<tr><th>Wire-wound</th><td>Fixed resistor that handles the most heat</td></tr>
+<tr><th>Color code</th><td>Digit, digit, multiplier, tolerance</td></tr>
+<tr><th>Wattage rating</th><td>Power the resistor can safely dissipate (larger body = more watts)</td></tr>
+<tr><th>Tolerance</th><td>Allowed variation from the stated value</td></tr>
+<tr><th>Series circuit</th><td>Only one path for current</td></tr>
+<tr><th>Series current</th><td>Iₜ = I₁ = I₂ = … (same everywhere)</td></tr>
+<tr><th>Series voltage</th><td>Eₜ = E₁ + E₂ + … (drops add)</td></tr>
+<tr><th>Series resistance</th><td>Rₜ = R₁ + R₂ + … (resistances add)</td></tr>
+<tr><th>Series power</th><td>Pₜ = P₁ + P₂ + … (wattages add)</td></tr>
+<tr><th>Open in series</th><td>Stops current everywhere</td></tr>
+</tbody></table></div>
+</article>
+</div>

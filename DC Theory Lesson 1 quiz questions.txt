@@ -1,0 +1,234 @@
+An atom is best described as   ?  .
+a.
+a particle that maintains a positive charge
+Incorrect
+b.
+the smallest particle to which an element can be reduced while still maintaining characteristics of that element
+Correct
+c.
+the particles that circle the nucleus on the outermost shell
+Incorrect
+d.
+the simplest form of any matter
+Incorrect
+
+The ohm is the measurement for the amount of   ?   that exists in a circuit object.
+a.
+current flow
+Incorrect
+b.
+electromotive force
+Incorrect
+c.
+opposition to current flow
+Correct
+d.
+potential difference
+Incorrect
+
+When using Ohm's Law to solve for the value of I, E is to be   ?   R.
+a.
+added to
+Incorrect
+b.
+divided by
+Correct
+c.
+multiplied by
+Incorrect
+d.
+subtracted from
+Incorrect
+
+Using Watt's Law, multiplying ET by IT is used to calculate the   ?  .
+a.
+current flow within a circuit
+Incorrect
+b.
+total power consumed by a circuit
+Correct
+c.
+total voltage within a circuit
+Incorrect
+d.
+wattage output of a circuit
+Incorrect
+
+In an atom,   ?   have no charge,   ?   have a positive charge, and   ?   have a negative charge.
+a.
+electrons / neutrons / protons
+Incorrect
+b.
+electrons / protons / neutrons
+Incorrect
+c.
+neutrons / protons / electrons
+Correct
+d.
+protons / electrons / neutrons
+Incorrect
+
+In order to measure voltage, a voltmeter must be placed in   ?   with the component for which the value is to be measured.
+a.
+combination
+Incorrect
+b.
+parallel
+Correct
+c.
+series
+Incorrect
+d.
+vertically
+Incorrect
+
+The two common ways an ohmmeter measures   ?   in a circuit are by applying a known voltage to the circuit and measuring the resultant current flow, or by applying a known current and measuring the resultant voltage.
+a.
+current
+Incorrect
+b.
+power
+Incorrect
+c.
+resistance
+Correct
+d.
+voltage
+Incorrect
+
+Other terms that are often used interchangeably with the term potential difference are voltage and   ?  .
+a.
+current
+Incorrect
+b.
+electrolysis
+Incorrect
+c.
+electromotive force
+Correct
+d.
+electron flow
+Incorrect
+
+Regarding units of measurement,   ?   is to electrical power as   ?   is to electrical potential.
+a.
+volt / amp
+Incorrect
+b.
+volt / watt
+Incorrect
+c.
+watt / amp
+Incorrect
+d.
+watt / volt
+Correct
+
+The variable letter “I” in Ohm's Law stands for   ?  , and is measured in   ?  .
+a.
+impedance / amps
+Incorrect
+b.
+impedance / ohms
+Incorrect
+c.
+intensity / amps
+Correct
+d.
+intensity / volts
+Incorrect
+
+Electricity is the movement of   ?   that have been activated or energized by an external energy.
+a.
+electrons
+Correct
+b.
+neutrons
+Incorrect
+c.
+pressure
+Incorrect
+d.
+protons
+Incorrect
+
+During conventional current flow, the electrical current is described as flowing from the   ?   terminal of a battery through the   ?   side of the battery.
+a.
+negative / negative
+Incorrect
+b.
+negative / positive
+Incorrect
+c.
+positive / negative
+Correct
+d.
+positive / positive
+Incorrect
+
+The value 40 watts can also be expressed as   ?  .
+a.
+4,000 mW
+Incorrect
+b.
+0.04 kW
+Correct
+c.
+0.4 kW
+Incorrect
+d.
+40 kW
+Incorrect
+
+  ?   is/are produced anytime current flows in a circuit, due to the collision between the flowing free electrons and the fixed atoms.
+a.
+Additional electrons
+Incorrect
+b.
+Heat
+Correct
+c.
+Protons
+Incorrect
+d.
+Visible light
+Incorrect
+
+The variable letter “R” in Ohm's Law stands for   ?  , and is measured in   ?  .
+a.
+reluctance / volts
+Incorrect
+b.
+reluctance / watts
+Incorrect
+c.
+resistance / amps
+Incorrect
+d.
+resistance / ohms
+Correct
+
+The value 200,000 ohms can also be expressed as   ?  .
+a.
+2 kΩ
+Incorrect
+b.
+20 kΩ
+Incorrect
+c.
+200 kΩ
+Correct
+d.
+200 MΩ
+Incorrect
+
+If the voltage is increased in a circuit and all other components remain the same, the power consumed in the circuit will   ?  .
+a.
+decrease
+Incorrect
+b.
+increase
+Correct
+c.
+remain the same
+Incorrect

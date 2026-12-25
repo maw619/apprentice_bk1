@@ -1,0 +1,41 @@
+{% if syl %}
+<details class="syllabus">
+  <summary class="syllabus-btn">
+    <span class="syllabus-btn-icon" aria-hidden="true">📄</span>
+    <span>Syllabus for class on {{ syl.date|date:"D, M j" }}{% if syl.tentative %}*{% endif %}</span>
+    <span class="syllabus-chev" aria-hidden="true">▾</span>
+  </summary>
+  <div class="syllabus-sheet">
+    <div class="sheet-title">2031 – Period 1 · Syllabus</div>
+    <div class="sheet-scroll">
+    <table class="sheet-table">
+      <thead>
+        <tr><th>Session</th><th>Lesson #</th><th>Subject</th><th>Lesson Title</th><th>Questions</th></tr>
+      </thead>
+      <tbody>
+        {% for r in syl.rows %}
+        <tr class="sheet-{{ r.kind }}">
+          {% if forloop.first %}
+          <td class="sheet-session" rowspan="{{ syl.rows|length|add:1 }}">
+            Session {{ syl.session }}<br><span class="sheet-date">{{ syl.date|date:"M j, Y" }}{% if syl.tentative %}*{% endif %}</span>
+          </td>
+          {% endif %}
+          {% if r.kind == 'test' %}<td class="sheet-num">Test</td>
+          {% elif r.kind == 'lab' %}{% if r.lab_span %}<td class="sheet-num sheet-lab" rowspan="{{ r.lab_span }}">LAB</td>{% endif %}
+          {% else %}<td class="sheet-num">{{ r.number|default_if_none:"" }}</td>{% endif %}
+          {% if r.subject_span %}<td class="sheet-subject" rowspan="{{ r.subject_span }}">{{ r.subject }}</td>{% endif %}
+          <td class="sheet-lesson">{{ r.title }}</td>
+          <td class="sheet-q">{{ r.questions|default_if_none:"" }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="sheet-total">
+          <td></td><td></td>
+          <td class="sheet-lesson">Total # of Questions</td>
+          <td class="sheet-q">{{ syl.total }}</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</details>
+{% endif %}

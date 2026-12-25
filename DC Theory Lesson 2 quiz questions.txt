@@ -1,0 +1,156 @@
+Which of the following statements about series circuits is correct?
+a.
+The current is the same wherever it is measured in the circuit.
+Correct
+b.
+The total current is found by adding the individual currents through each circuit component.
+Incorrect
+c.
+The total power is the sum of the individual resistor values.
+Incorrect
+d.
+The total resistance is the sum of all the component voltage values in the circuit.
+Incorrect
+e.
+The total voltage is the sum of all the individual circuit watt dissipations.
+Incorrect
+
+A resistor with a movable contact that is adjusted by turning a shaft or stem is called a(n)   ?   resistor.
+a.
+adjustable
+Incorrect
+b.
+fixed
+Incorrect
+c.
+tapped
+Incorrect
+d.
+variable
+Correct
+
+In a   ?   circuit, the current measured anywhere in the circuit is the same as the current measured in the supply and return path from the load(s).
+a.
+combination
+Incorrect
+b.
+parallel
+Incorrect
+c.
+series
+Correct
+d.
+all of the above
+Incorrect
+
+Other than fixed resistors, what is the other general type of resistor?
+a.
+Rotary
+Incorrect
+b.
+Vacuum tube
+Incorrect
+c.
+Variable
+Correct
+d.
+None of the above
+Incorrect
+
+A circuit where there is only one path for current to flow is called a   ?   circuit.
+a.
+compound
+Incorrect
+b.
+parallel
+Incorrect
+c.
+series
+Correct
+d.
+solid
+Incorrect
+
+One way to calculate the total power in a series circuit is to   ?   the component wattages.
+a.
+add
+Correct
+b.
+divide
+Incorrect
+c.
+multiply
+Incorrect
+d.
+subtract
+Incorrect
+
+The sum of the power dissipated by each resistor in a series circuit is equal to the   ?  .
+a.
+total current in the series branch
+Incorrect
+b.
+total power
+Correct
+c.
+total resistance
+Incorrect
+d.
+voltage times the resistance
+Incorrect
+
+The equation Rₜ = R₁ + R₂ + R₃ + … Rₙ solves for total   ?   in a series circuit.
+a.
+current
+Incorrect
+b.
+power
+Incorrect
+c.
+resistance
+Correct
+d.
+voltage
+Incorrect
+
+When resistors are connected in series, the voltage drops across each resistor are   ?   to find the total circuit voltage.
+a.
+added
+Correct
+b.
+divided
+Incorrect
+c.
+multiplied
+Incorrect
+d.
+subtracted
+Incorrect
+
+Which type of fixed resistor can withstand more heat than any other type of resistor?
+a.
+Composition carbon resistor
+Incorrect
+b.
+Metal film resistor
+Incorrect
+c.
+Metal glaze resistor
+Incorrect
+d.
+Wire-wound resistor
+Correct
+
+The equation Iₜ = I₁ = I₂ = I₃ = … Iₙ solves for total   ?   in a series circuit.
+a.
+current
+Correct
+b.
+power
+Incorrect
+c.
+resistance
+Incorrect
+d.
+voltage
+Incorrect

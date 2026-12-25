@@ -1,0 +1,431 @@
+{% extends 'modules/base.html' %}
+{% load static %}
+
+{% block title %}{{ module.title }} — Quiz Practice{% endblock %}
+
+{% block body %}
+<header>
+  <div class="wrap">
+    <h1>{{ module.title }}</h1>
+    <p>Interactive practice quiz · {% for lesson in lessons %}{{ lesson.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+  </div>
+</header>
+
+<main>
+  <a href="{% url 'home' %}" class="back-link">&#8592; All Courses</a>
+
+  <nav class="tabs" aria-label="Study sections">
+    <button type="button" class="tab-button" id="quizTab" aria-selected="true">Practice Quiz</button>
+    <button type="button" class="tab-button" id="spotlightTab" aria-selected="false">Lesson Spotlight</button>
+    <button type="button" class="tab-button" id="summaryTab" aria-selected="false">Lesson Summary</button>
+  </nav>
+
+  <!-- ── Quiz panel ── -->
+  <div id="quizPanel">
+    <section class="toolbar" aria-label="Quiz settings">
+      <div>
+        <label for="lessonFilter">Choose lesson</label>
+        <select id="lessonFilter">
+          <option value="all">All available questions</option>
+          {% for lesson in lessons %}
+          <option value="{{ lesson.number }}">Lesson {{ lesson.number }} — {{ lesson.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="mode">Practice mode</label>
+        <select id="mode">
+          <option value="quiz">Multiple-choice quiz</option>
+          <option value="flash">Flashcard (reveal answer)</option>
+        </select>
+      </div>
+      <div><button id="shuffleBtn">Shuffle questions</button></div>
+      <div><button id="restartBtn">Restart</button></div>
+    </section>
+
+    <div class="statline">
+      <span id="position">Question 1 of 1</span>
+      <span id="score">Answered correctly: 0</span>
+    </div>
+    <div class="progress" aria-label="Progress"><div id="progressFill"></div></div>
+
+    <section class="card" id="questionCard">
+      <div class="tag" id="lessonTag"></div>
+      <img class="question-image" id="questionImage"
+           data-img-base="{% static 'modules/img/' %}"
+           src="" alt="Question diagram">
+      <p class="question" id="questionText"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="controls">
+        <div class="group">
+          <button id="prevBtn">&#8592; Previous</button>
+          <button id="nextBtn" class="primary">Next &#8594;</button>
+        </div>
+        <div class="group" id="flashControls" hidden>
+          <button id="revealBtn" class="primary">Reveal answer</button>
+          <button id="knowBtn">&#10003; I knew it</button>
+          <button id="missBtn">&#215; Review again</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary" id="summary">
+      <h2>Practice results</h2>
+      <div class="summary-score" id="summaryScore" hidden>
+        <span id="summaryPct"></span>
+        <small id="summaryPctLabel"></small>
+      </div>
+      <p id="summaryText"></p>
+      <button id="reviewMissedBtn">Review missed questions</button>
+      <button id="tryAgainBtn" class="primary">Try again</button>
+    </section>
+
+    <p class="notice">Study note: answers are sourced from the marked practice-quiz text.{% if module.number == 1 %} The Lesson 2 wage-comparison table is included as an image. Spotlight study guides cover additional review questions beyond the multiple-choice set.{% endif %}</p>
+  </div>
+
+  <!-- ── Spotlight panel ── -->
+  <section class="spotlight-panel" id="spotlightPanel" aria-label="Lesson Spotlight answers">
+    <label for="spotlightLessonSelect" style="display:block;margin-bottom:10px;font-weight:700">Choose a Lesson Spotlight</label>
+    <select id="spotlightLessonSelect" style="width:100%;max-width:520px;padding:12px;margin-bottom:18px;border:1px solid var(--line);border-radius:9px">
+      {% for lesson in lessons %}
+      <option value="{{ lesson.number }}">Lesson {{ lesson.number }} — {{ lesson.title }}</option>
+      {% endfor %}
+    </select>
+
+    <div class="spotlight-tip">
+      <span class="spotlight-tip-icon">&#9998;</span>
+      <span>Use <em>+ Add a note</em> under any question to save extra details, mnemonics, or anything from class worth remembering. Notes are shared with the group.</span>
+    </div>
+
+    {% for lesson in lessons %}
+    <section class="spotlight-lesson" id="spotlight-lesson-{{ lesson.number }}"
+             data-lesson-id="{{ lesson.id }}">
+      {{ lesson.spotlight_html|safe }}
+    </section>
+    {% endfor %}
+  </section>
+
+  <!-- ── Lesson Summary panel ── -->
+  <section class="spotlight-panel" id="summaryPanel" aria-label="Lesson summaries">
+    <label for="summaryLessonSelect" style="display:block;margin-bottom:10px;font-weight:700">Choose a Lesson Summary</label>
+    <select id="summaryLessonSelect" style="width:100%;max-width:520px;padding:12px;margin-bottom:18px;border:1px solid var(--line);border-radius:9px">
+      {% for lesson in lessons %}
+      <option value="{{ lesson.number }}">Lesson {{ lesson.number }} — {{ lesson.title }}{% if not lesson.summary_html %} (coming soon){% endif %}</option>
+      {% endfor %}
+    </select>
+
+    {% for lesson in lessons %}
+    <section class="lesson-summary" id="summary-lesson-{{ lesson.number }}">
+      {% if lesson.summary_html %}
+        {{ lesson.summary_html|safe }}
+      {% else %}
+        <p class="spotlight-intro">No summary has been added for this lesson yet.</p>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </section>
+</main>
+
+<script>
+const questions = {{ questions_json|safe }};
+const lessonNames = {{ lesson_names_json|safe }};
+
+let deck = [...questions], index = 0, answers = {}, flashRatings = {}, revealed = false;
+let dragPlacements = {}, pickedLabel = null;
+const $ = id => document.getElementById(id);
+const letters = ["A", "B", "C", "D", "E", "F", "G"];
+const imgBaseUrl = $("questionImage").dataset.imgBase;
+
+function current() { return deck[index]; }
+
+function render() {
+  if (!deck.length) {
+    $("questionCard").style.display = "none";
+    $("summary").classList.add("show");
+    $("summaryText").textContent = "No questions in this selection.";
+    return;
+  }
+  $("questionCard").style.display = "block";
+  $("summary").classList.remove("show");
+
+  const item = current(), mode = $("mode").value, saved = answers[item.id];
+  $("lessonTag").textContent = lessonNames[item.l] || ("Lesson " + item.l);
+  $("position").textContent = `Question ${index + 1} of ${deck.length}`;
+  const _correct = Object.values(answers).filter(x => x.correct).length;
+  const _attempted = Object.keys(answers).length;
+  const _pct = _attempted > 0 ? Math.round((_correct / _attempted) * 100) : null;
+  $("score").textContent = _pct !== null
+    ? `Correct: ${_correct} / ${_attempted} (${_pct}%)`
+    : `Answered correctly: 0`;
+  $("progressFill").style.width = `${((index + 1) / deck.length) * 100}%`;
+
+  if (item.img) {
+    $("questionImage").src = imgBaseUrl + item.img;
+    $("questionImage").style.display = "block";
+  } else {
+    $("questionImage").style.display = "none";
+  }
+
+  $("questionText").textContent = `${item.n}. ${item.q}`;
+  $("options").innerHTML = "";
+  $("feedback").className = "feedback";
+  $("feedback").textContent = "";
+  $("flashControls").hidden = mode !== "flash";
+  $("revealBtn").hidden = mode !== "flash" || revealed;
+  $("knowBtn").hidden = mode !== "flash" || !revealed;
+  $("missBtn").hidden = mode !== "flash" || !revealed;
+
+  if (mode === "quiz") {
+    if (item.items) {
+      renderDrag(item, saved);
+    } else {
+      item.o.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "option";
+        b.type = "button";
+        if (saved && i === item.a) b.classList.add("correct");
+        if (saved && saved.choice === i && !saved.correct) b.classList.add("wrong");
+        if (saved && saved.choice === i) b.classList.add("selected");
+        b.innerHTML = `<span class="letter">${letters[i]}</span><span></span>`;
+        b.lastElementChild.textContent = opt;
+        b.disabled = !!saved;
+        b.addEventListener("click", () => choose(i));
+        $("options").appendChild(b);
+      });
+    }
+    if (saved) {
+      $("feedback").className = "feedback show " + (saved.correct ? "good" : "bad");
+      const right = item.items && item.items.filter((row, r) => saved.choice[r] === row.answer).length;
+      const base = saved.correct ? "Correct!"
+        : item.items ? `Not quite. You got ${right} of ${item.items.length} right.`
+        : `Not quite. Correct answer: ${item.o[item.a]}`;
+      $("feedback").textContent = item.explain ? `${base} ${item.explain}` : base;
+    }
+  } else {
+    if (revealed) {
+      const p = document.createElement("div");
+      p.className = "feedback show good";
+      p.style.whiteSpace = "pre-line";
+      p.textContent = item.items
+        ? item.items.map(row => `${row.text}: ${item.o[row.answer]}`).join("\n")
+        : item.o[item.a];
+      $("options").appendChild(p);
+    } else {
+      const p = document.createElement("p");
+      p.className = "small";
+      p.textContent = "Try to recall the answer, then select “Reveal answer.”";
+      $("options").appendChild(p);
+    }
+  }
+
+  $("prevBtn").disabled = index === 0;
+  $("nextBtn").textContent = index === deck.length - 1 ? "Finish" : "Next →";
+}
+
+function renderDrag(item, saved) {
+  if (!saved && !dragPlacements[item.id]) dragPlacements[item.id] = item.items.map(() => null);
+  const placed = saved ? saved.choice : dragPlacements[item.id];
+  const box = $("options");
+
+  if (!saved) {
+    const bank = document.createElement("div");
+    bank.className = "drag-bank";
+    item.o.forEach((label, i) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "drag-chip";
+      chip.classList.toggle("picked", pickedLabel === i);
+      chip.textContent = label;
+      chip.addEventListener("click", () => { pickedLabel = pickedLabel === i ? null : i; render(); });
+      chip.addEventListener("pointerdown", e => startDrag(e, i));
+      bank.appendChild(chip);
+    });
+    box.appendChild(bank);
+    const hint = document.createElement("p");
+    hint.className = "small";
+    hint.textContent = "Drag a label onto each box, or tap a label and then tap the boxes.";
+    box.appendChild(hint);
+  }
+
+  item.items.forEach((row, r) => {
+    const div = document.createElement("div");
+    div.className = "drag-row";
+    div.innerHTML = `<span class="letter">${letters[r]}</span><span class="drag-text"></span>`;
+    div.querySelector(".drag-text").textContent = row.text;
+
+    const slot = document.createElement("button");
+    slot.type = "button";
+    slot.className = "drag-slot";
+    slot.dataset.row = r;
+    slot.textContent = placed[r] === null ? "Drop here" : item.o[placed[r]];
+    slot.classList.toggle("empty", placed[r] === null);
+    slot.disabled = !!saved;
+    if (saved) slot.classList.add(placed[r] === row.answer ? "correct" : "wrong");
+    slot.addEventListener("click", () => { placed[r] = pickedLabel; render(); });
+    div.appendChild(slot);
+
+    if (saved && placed[r] !== row.answer) {
+      const fix = document.createElement("span");
+      fix.className = "drag-fix";
+      fix.textContent = `Answer: ${item.o[row.answer]}`;
+      div.appendChild(fix);
+    }
+    box.appendChild(div);
+  });
+
+  if (!saved) {
+    const check = document.createElement("button");
+    check.type = "button";
+    check.className = "primary drag-check";
+    check.textContent = "Check answer";
+    check.disabled = placed.includes(null);
+    check.addEventListener("click", () => {
+      answers[item.id] = {
+        choice: [...placed],
+        correct: item.items.every((row, r) => placed[r] === row.answer),
+      };
+      pickedLabel = null;
+      render();
+    });
+    box.appendChild(check);
+  }
+}
+
+// Pointer events rather than HTML5 drag-and-drop, which doesn't fire on touchscreens.
+function startDrag(e, label) {
+  if (e.button) return;
+  const chip = e.currentTarget, startX = e.clientX, startY = e.clientY;
+  const slotAt = (x, y) => document.elementFromPoint(x, y)?.closest(".drag-slot");
+  let ghost = null;
+
+  const onMove = ev => {
+    if (!ghost) {
+      if (Math.hypot(ev.clientX - startX, ev.clientY - startY) < 6) return;
+      ghost = chip.cloneNode(true);
+      ghost.classList.add("drag-ghost");
+      document.body.appendChild(ghost);
+    }
+    ghost.style.left = `${ev.clientX}px`;
+    ghost.style.top = `${ev.clientY}px`;
+    const over = slotAt(ev.clientX, ev.clientY);
+    document.querySelectorAll(".drag-slot").forEach(s => s.classList.toggle("over", s === over));
+  };
+  const onEnd = ev => {
+    chip.removeEventListener("pointermove", onMove);
+    chip.removeEventListener("pointerup", onEnd);
+    chip.removeEventListener("pointercancel", onEnd);
+    if (!ghost) return;
+    ghost.remove();
+    const slot = ev.type === "pointerup" && slotAt(ev.clientX, ev.clientY);
+    if (slot) dragPlacements[current().id][Number(slot.dataset.row)] = label;
+    render();
+  };
+
+  chip.setPointerCapture(e.pointerId);
+  chip.addEventListener("pointermove", onMove);
+  chip.addEventListener("pointerup", onEnd);
+  chip.addEventListener("pointercancel", onEnd);
+}
+
+function choose(choice) {
+  const item = current();
+  answers[item.id] = { choice, correct: choice === item.a };
+  render();
+}
+
+function move(step) {
+  if (index === deck.length - 1) { finish(); return; }
+  index = Math.max(0, Math.min(deck.length - 1, index + step));
+  revealed = false;
+  pickedLabel = null;
+  render();
+}
+
+function finish() {
+  $("questionCard").style.display = "none";
+  $("summary").classList.add("show");
+  const correct = Object.values(answers).filter(x => x.correct).length;
+  const attempted = Object.keys(answers).length;
+  const pct = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+  $("summaryScore").hidden = attempted === 0;
+  $("summaryPct").textContent = `${pct}%`;
+  $("summaryPctLabel").textContent = `${correct} of ${attempted} correct`;
+  $("summaryText").textContent = `You answered ${correct} of ${attempted} attempted question${attempted !== 1 ? "s" : ""} correctly (${pct}%). There are ${deck.length} questions in this practice set.`;
+  $("reviewMissedBtn").hidden = !deck.some(q => answers[q.id] && !answers[q.id].correct);
+}
+
+function resetForFilter() {
+  const f = $("lessonFilter").value;
+  deck = questions
+    .filter(q => f === "all" || String(q.l) === f)
+    .map(q => ({ ...q, id: `${q.l}-${q.n}` }));
+  index = 0; answers = {}; flashRatings = {}; revealed = false;
+  dragPlacements = {}; pickedLabel = null;
+  render();
+}
+
+$("lessonFilter").addEventListener("change", resetForFilter);
+$("mode").addEventListener("change", () => { revealed = false; render(); });
+$("prevBtn").addEventListener("click", () => move(-1));
+$("nextBtn").addEventListener("click", () => move(1));
+$("revealBtn").addEventListener("click", () => { revealed = true; render(); });
+$("knowBtn").addEventListener("click", () => { flashRatings[current().id] = true; move(1); });
+$("missBtn").addEventListener("click", () => { flashRatings[current().id] = false; move(1); });
+$("restartBtn").addEventListener("click", resetForFilter);
+$("shuffleBtn").addEventListener("click", () => {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  index = 0; revealed = false; render();
+});
+$("tryAgainBtn").addEventListener("click", resetForFilter);
+$("reviewMissedBtn").addEventListener("click", () => {
+  const missed = deck.filter(q => answers[q.id] && !answers[q.id].correct);
+  deck = missed; index = 0; answers = {}; revealed = false;
+  dragPlacements = {}; pickedLabel = null;
+  render();
+});
+
+const spotlightLessonSelect = $("spotlightLessonSelect");
+function showSpotlightLesson() {
+  document.querySelectorAll(".spotlight-lesson").forEach(el => {
+    el.style.display = el.id === "spotlight-lesson-" + spotlightLessonSelect.value ? "block" : "none";
+  });
+}
+spotlightLessonSelect.addEventListener("change", showSpotlightLesson);
+showSpotlightLesson();
+
+const summaryLessonSelect = $("summaryLessonSelect");
+function showSummaryLesson() {
+  document.querySelectorAll(".lesson-summary").forEach(el => {
+    el.style.display = el.id === "summary-lesson-" + summaryLessonSelect.value ? "block" : "none";
+  });
+}
+summaryLessonSelect.addEventListener("change", showSummaryLesson);
+{% for lesson in lessons %}{% if lesson.summary_html %}summaryLessonSelect.value = "{{ lesson.number }}";{% endif %}{% endfor %}
+showSummaryLesson();
+
+const quizTab = $("quizTab"), spotlightTab = $("spotlightTab"), summaryTab = $("summaryTab");
+function showSection(section) {
+  $("quizPanel").style.display = section === "quiz" ? "block" : "none";
+  $("spotlightPanel").classList.toggle("active", section === "spotlight");
+  $("summaryPanel").classList.toggle("active", section === "summary");
+  quizTab.setAttribute("aria-selected", String(section === "quiz"));
+  spotlightTab.setAttribute("aria-selected", String(section === "spotlight"));
+  summaryTab.setAttribute("aria-selected", String(section === "summary"));
+}
+quizTab.addEventListener("click", () => showSection("quiz"));
+spotlightTab.addEventListener("click", () => showSection("spotlight"));
+summaryTab.addEventListener("click", () => showSection("summary"));
+
+resetForFilter();
+</script>
+
+<script>
+const NOTES_API_URL = "{% url 'notes_api' module.number %}";
+const CSRF_TOKEN = "{{ csrf_token }}";
+</script>
+<script src="{% static 'modules/js/notes.js' %}"></script>
+{% endblock %}

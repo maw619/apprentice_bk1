@@ -1,0 +1,49 @@
+{% extends 'modules/base.html' %}
+
+{% block title %}Class Documents · Electrician Apprentice Course{% endblock %}
+
+{% block body %}
+<header>
+  <div class="wrap">
+    <h1>Electrician Apprentice Course</h1>
+    <p>Class documents: syllabus, calendar and handouts.</p>
+    {% include 'modules/_nav_tabs.html' with active_tab='documents' %}
+  </div>
+</header>
+
+<main class="docs-main">
+  {% if documents %}
+  <div class="docs-layout">
+    <ul class="doc-list">
+      {% for doc in documents %}
+      <li>
+        <a href="?doc={{ doc.filename|urlencode }}"
+           class="doc-item{% if doc.filename == current.filename %} active{% endif %}">
+          <span class="doc-icon" aria-hidden="true">PDF</span>
+          <span class="doc-meta">
+            <span class="doc-title">{{ doc.title }}</span>
+            <span class="doc-size">{{ doc.size_kb }} KB</span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <section class="doc-viewer">
+      <div class="doc-viewer-bar">
+        <h2>{{ current.title }}</h2>
+        <div class="doc-actions">
+          <a href="{% url 'document_file' current.filename %}" target="_blank" rel="noopener">Open in new tab</a>
+          <a href="{% url 'document_file' current.filename %}?download=1">Download</a>
+        </div>
+      </div>
+      <iframe class="doc-frame" src="{% url 'document_file' current.filename %}" title="{{ current.title }}"></iframe>
+    </section>
+  </div>
+  {% else %}
+  <div class="empty-notice">
+    <p>No documents yet. Put PDF files in the <code>documents/</code> folder and refresh.</p>
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

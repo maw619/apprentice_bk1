@@ -1,0 +1,29 @@
+{% if t.done %}
+<div class="block-test done">
+  <span class="block-test-icon" aria-hidden="true">✓</span>
+  <span class="block-test-text">
+    <span class="block-test-kicker">Block test {{ t.number }} · {{ t.date|date:"D, M j" }}</span>
+    <span class="block-test-name">{{ t.name }}</span>
+  </span>
+  <span class="block-test-status">Complete</span>
+</div>
+{% else %}
+<div class="block-test upcoming">
+  <div class="block-test-band"><span>BLOCK TEST {{ t.number }}</span></div>
+  <div class="block-test-main">
+    <div class="block-test-cal" aria-hidden="true">
+      <span class="cal-dow">{{ t.date|date:"D"|upper }}</span>
+      <span class="cal-day">{{ t.date|date:"j" }}</span>
+      <span class="cal-mon">{{ t.date|date:"M"|upper }}</span>
+    </div>
+    <div class="block-test-text">
+      <span class="block-test-name">{{ t.name }}</span>
+      <span class="block-test-when">{{ t.date|date:"l, F j, Y" }}</span>
+    </div>
+    <div class="block-test-count">
+      {% if t.days_left > 0 %}<span class="count-num">{{ t.days_left }}</span><span class="count-unit">day{{ t.days_left|pluralize }} away</span>
+      {% elif t.days_left == 0 %}<span class="count-num">TODAY</span>{% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}

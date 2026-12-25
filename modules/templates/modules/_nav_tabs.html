@@ -1,0 +1,5 @@
+<nav class="nav-tabs" aria-label="Sections">
+  <a href="{% url 'home' %}" class="nav-tab{% if active_tab == 'courses' %} active{% endif %}">Courses</a>
+  <a href="{% url 'homework' %}" class="nav-tab{% if active_tab == 'homework' %} active{% endif %}">Homework</a>
+  <a href="{% url 'documents' %}" class="nav-tab{% if active_tab == 'documents' %} active{% endif %}">Documents</a>
+</nav>

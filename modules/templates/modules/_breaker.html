@@ -1,0 +1,36 @@
+<details class="breaker{% if completed %} completed{% else %}{% for t in s.tests %}{% if not t.done %} has-test{% endif %}{% endfor %}{% endif %}">
+  <summary>
+    <span class="handle" aria-hidden="true"><span class="nub"></span></span>
+    <span class="breaker-tape">
+      <span class="tape-num">{% if s.label %}{{ s.label }}{% else %}S{{ s.number }}{% endif %}</span>
+      <span class="tape-dates">
+        {% if s.due_date %}{{ s.due_date|date:"D M j" }}{% if s.due_tentative %}*{% endif %}
+        {% else %}{{ s.start_date|date:"D M j" }}{% if s.start_tentative %}*{% endif %}{% endif %}
+      </span>
+    </span>
+    <span class="breaker-meta">
+      {% for t in s.tests %}<span class="test-flag{% if t.done %} done{% endif %}" title="Block test: {{ t.name }}">{% if t.done %}✓ Test{% else %}Block test{% endif %}</span>{% endfor %}
+      {% if s.lesson_list %}{{ s.lesson_list|length }} lesson{{ s.lesson_list|length|pluralize }}{% else %}Test &amp; lab{% endif %}
+      <span class="dots">{% for c in s.colors %}<span class="dot wire-{{ c }}"></span>{% endfor %}</span>
+    </span>
+  </summary>
+  <div class="breaker-body">
+    {% if s.lesson_list %}
+    <ol class="circuit-list small">
+      {% for l in s.lesson_list %}
+      <li class="circuit wire-{{ l.color }}">
+        <span class="wire" aria-hidden="true"></span>
+        <span class="circuit-text">
+          <span class="circuit-course">{{ l.course }}{% if l.lesson_number %} · Lesson {{ l.lesson_number }}{% endif %}</span>
+          <span class="circuit-title">{{ l.title }}</span>
+        </span>
+        {% if s.due_date %}<span class="circuit-due">{% if completed %}Was due{% else %}Due{% endif %} {{ s.due_date|date:"D M j" }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    {% for t in s.tests %}{% include 'modules/_block_test.html' %}{% endfor %}
+    {% include 'modules/_syllabus.html' with syl=s.syllabus %}
+    {% if s.note %}<p class="breaker-note">{{ s.note }}</p>{% endif %}
+  </div>
+</details>
