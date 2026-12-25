@@ -1,0 +1,182 @@
+<div class="study-guide">
+<h2>Lesson 4 Spotlight — Hand Bending Offsets and Kicks</h2>
+<p class="spotlight-intro">Study notes for the lesson's 4 learning objectives, an offset calculator, and a quick-reference card. Textbook: Chapter 3, pages 29–56.</p>
+
+<!-- 1 -->
+<article class="spotlight-item">
+<h3>1. Utilize basic trigonometry to determine bend angles and bend locations</h3>
+<p>An <strong>offset</strong> is two equal bends in opposite directions. The conduit shifts to a new level or position and then keeps going in its original direction, e.g. to get around a beam or come off a wall into a box.</p>
+<figure class="sg-fig">
+<svg viewBox="0 0 460 205" role="img" aria-label="An offset. The conduit runs level, bends up at angle theta, travels the distance D between bends, then bends back to level. The rise O is the vertical height. A ghost straight piece of the same length below shows it reaching farther: the difference is shrink.">
+<path class="sg-pipe" d="M20 150 H140 L244 90 H420"/>
+<line class="sg-thin" x1="140" y1="150" x2="300" y2="150" stroke-dasharray="5 4"/>
+<path class="sg-dim" d="M300 90 V150 M294 90 H306 M294 150 H306"/>
+<text class="sg-text sg-small sg-bold" x="310" y="125">Rise (O)</text>
+<text class="sg-text sg-small sg-bold" x="178" y="108" text-anchor="middle" transform="rotate(-30 178 108)">Distance D</text>
+<path class="sg-arrow" d="M175 150 A35 35 0 0 0 170.3 132.5"/>
+<text class="sg-accent-text sg-bold" x="180" y="146">θ</text>
+<line class="sg-mark" x1="140" y1="136" x2="140" y2="164"/>
+<line class="sg-mark" x1="244" y1="76" x2="244" y2="104"/>
+<text class="sg-mark-text" x="140" y="178" text-anchor="middle">bend 1</text>
+<text class="sg-mark-text" x="252" y="74">bend 2</text>
+<line class="sg-pipe-ghost" x1="20" y1="192" x2="436" y2="192"/>
+<line class="sg-thin" x1="420" y1="94" x2="420" y2="198" stroke-dasharray="3 3"/>
+<text class="sg-muted-text" x="414" y="186" text-anchor="end">same length, straight →</text>
+<text class="sg-mark-text" x="440" y="178" text-anchor="middle">shrink</text>
+</svg>
+<figcaption>D = distance between bends (measured along the conduit). The slanted section is the hypotenuse of a right triangle. The rise is the side opposite the bend angle.</figcaption>
+</figure>
+<div class="sg-formula-list">
+<p>sin θ = Opposite ÷ Hypotenuse</p>
+<p>cos θ = Adjacent ÷ Hypotenuse</p>
+<p>tan θ = Opposite ÷ Adjacent</p>
+</div>
+<p>For offsets the rise is the <em>opposite</em> side and the distance between bends is the <em>hypotenuse</em>, so D = O ÷ sin θ. Dividing by sin θ is the same as multiplying by its <strong>cosecant</strong> (csc θ = 1 ÷ sin θ). The cosecant is the <strong>offset multiplier</strong>.</p>
+<p class="sg-formula"><strong>D = M × O</strong> (distance between bends = multiplier × rise)</p>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Bend angle</th><th>Multiplier (csc θ)</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>10°</td><td>5.76</td><td>Very small rises; gentle and easy to pull</td></tr>
+<tr><td>15°</td><td>3.86</td><td></td></tr>
+<tr><td>22½°</td><td>2.61</td><td>Common for small rises</td></tr>
+<tr class="sg-row-base"><td>30°</td><td>2.00</td><td>The most used: easy math (“double the rise”)</td></tr>
+<tr><td>45°</td><td>1.41</td><td>Tight spaces, bigger rises</td></tr>
+<tr><td>60°</td><td>1.15</td><td>Very tight; harder to pull wire through</td></tr>
+</tbody></table></div>
+<p><strong>Example:</strong> 6″ offset using 30° bends → D = 2 × 6 = <strong>12″</strong> between bend marks.</p>
+<p class="sg-tip">Smaller angle = longer offset but an easier pull. Bigger angle = shorter offset but harder on the wire, and more of your 360° gets used. Every offset adds 2 × θ to the bend total (a 30° offset = 60°).</p>
+</article>
+
+<!-- 2 -->
+<article class="spotlight-item">
+<h3>2. Calculate shrink when bending offsets</h3>
+<p><strong>Shrink</strong> is how much shorter the conduit's reach along the run becomes after an offset is bent. The slanted section covers less ground than it would lying straight (see the ghost pipe in the diagram above). The conduit itself doesn't get shorter.</p>
+<p class="sg-formula"><strong>S = C × O</strong> (shrink = shrink constant × rise)</p>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Bend angle</th><th>Field shrink per inch of rise</th><th>Exact (decimal)</th></tr></thead>
+<tbody>
+<tr><td>10°</td><td>1/16″</td><td>0.087</td></tr>
+<tr><td>15°</td><td>1/8″</td><td>0.132</td></tr>
+<tr><td>22½°</td><td>3/16″</td><td>0.199</td></tr>
+<tr class="sg-row-base"><td>30°</td><td>1/4″</td><td>0.268</td></tr>
+<tr><td>45°</td><td>3/8″</td><td>0.414</td></tr>
+<tr><td>60°</td><td>1/2″</td><td>0.577</td></tr>
+</tbody></table></div>
+<p>The field values are rounded for easy tape-measure math. Use your course's table on the block test. (The exact value is D − D × cos θ per inch of rise, which works out to tan(θ ÷ 2).)</p>
+<p><strong>Example:</strong> 30° offset with an 8″ rise → S = ¼ × 8 = <strong>2″</strong>.</p>
+<h4>Putting it together: laying out an offset toward an obstruction</h4>
+<p>You need a 6″ offset at 30°, and the offset has to be complete <strong>50″</strong> from the end of the conduit.</p>
+<ol class="sg-worked">
+<li><strong>Distance between bends:</strong> D = 2 × 6 = 12″</li>
+<li><strong>Shrink:</strong> S = ¼ × 6 = 1½″</li>
+<li><strong>Bend nearest the obstruction:</strong> 50 + 1½ = <strong>51½″</strong> from the end (add shrink so the bend lands at 50″ after bending)</li>
+<li><strong>Other bend:</strong> 51½ − 12 = <strong>39½″</strong> from the end</li>
+<li>Bend 30° at each mark with the arrow, rolling the conduit 180° between bends.</li>
+</ol>
+<div class="sg-converter" id="c4Calc">
+<h4>Offset calculator</h4>
+<div class="sg-conv-row">
+<label>Offset rise (inches) <input id="c4Rise" type="number" step="any" min="0" value="6" inputmode="decimal"></label>
+<label>Bend angle
+<select id="c4Angle">
+<option value="10">10°</option><option value="15">15°</option><option value="22.5">22½°</option>
+<option value="30" selected>30°</option><option value="45">45°</option><option value="60">60°</option>
+</select></label>
+<label>Distance to obstruction (in, optional) <input id="c4Dist" type="number" step="any" min="0" inputmode="decimal" placeholder="e.g. 50"></label>
+</div>
+<p class="sg-conv-out" id="c4Out" aria-live="polite"></p>
+</div>
+<script>
+(function () {
+  var table = { '10': [5.76, 1 / 16], '15': [3.86, 1 / 8], '22.5': [2.61, 3 / 16], '30': [2, 1 / 4], '45': [1.41, 3 / 8], '60': [1.15, 1 / 2] };
+  var rise = document.getElementById('c4Rise'), angle = document.getElementById('c4Angle'),
+      dist = document.getElementById('c4Dist'), out = document.getElementById('c4Out');
+  function frac(x) {
+    var n = Math.round(x * 16), whole = Math.floor(n / 16), r = n % 16, d = 16;
+    while (r && r % 2 === 0) { r /= 2; d /= 2; }
+    return (whole || !r ? whole : '') + (r ? (whole ? ' ' : '') + r + '/' + d : '') + '″';
+  }
+  function constLabel(c) { var d = Math.round(1 / c); return c === 0.25 ? '1/4' : c === 0.375 ? '3/8' : c === 0.1875 ? '3/16' : '1/' + d; }
+  function update() {
+    var o = parseFloat(rise.value), row = table[angle.value], dd = parseFloat(dist.value);
+    if (isNaN(o) || o <= 0) { out.textContent = 'Enter the offset rise.'; return; }
+    var D = row[0] * o, S = row[1] * o;
+    var lines = 'Distance between bends: ' + D.toFixed(2) + '″ (≈ ' + frac(D) + ')  ·  multiplier ' + row[0] +
+                '\nShrink: ' + S.toFixed(2) + '″ (≈ ' + frac(S) + ')  ·  ' + constLabel(row[1]) + '″ per inch of rise' +
+                '\nBends used: 2 × ' + angle.options[angle.selectedIndex].text + ' = ' + (2 * parseFloat(angle.value)) + '°';
+    if (!isNaN(dd) && dd > 0) {
+      var m1 = dd + S, m2 = m1 - D;
+      lines += '\nMarks from the end: ' + frac(m2) + ' and ' + frac(m1) + (m2 < 0 ? '  (not enough room, use a steeper angle)' : '');
+    }
+    out.textContent = lines;
+  }
+  out.style.whiteSpace = 'pre-line';
+  [rise, angle, dist].forEach(function (el) { el.addEventListener('input', update); });
+  update();
+})();
+</script>
+</article>
+
+<!-- 3 -->
+<article class="spotlight-item">
+<h3>3. Identify the methods for fabricating offset bends</h3>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Method</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Multiplier method</strong></td><td>Pick the bend angle, then calculate the spacing: D = multiplier × rise (plus shrink). Precise and repeatable, and the standard method for the block test.</td></tr>
+<tr><td><strong>Measured rise method</strong></td><td>Make the first bend, then position the second bend by measuring the actual rise needed, without a set angle. Fast in the field when you can measure on the job.</td></tr>
+</tbody></table></div>
+<p>Both bends must be <strong>the same angle</strong>, and the conduit is <strong>rolled exactly 180°</strong> between them so they're in the same plane.</p>
+<h4>Common bending errors</h4>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Error</th><th>What it is</th><th>Cause / fix</th></tr></thead>
+<tbody>
+<tr><td><strong>Dogleg</strong> (“wow”)</td><td>Bends not in the same plane; the piece won't lie flat</td><td>Conduit not rolled exactly 180°. Sight down the conduit before the second bend.</td></tr>
+<tr><td><strong>Overbend</strong></td><td>Angle too large</td><td>A small overbend can be backed off. Watch the degree marks.</td></tr>
+<tr><td><strong>Underbend</strong></td><td>Angle too small</td><td>Rise comes up short. Re-insert and add bend.</td></tr>
+<tr><td><strong>Kink</strong></td><td>Conduit flattens or crimps, reducing its inside diameter</td><td>Not enough foot pressure on the shoe, or wrong bender. Not allowed by the NEC; cut it out.</td></tr>
+</tbody></table></div>
+</article>
+
+<!-- 4 -->
+<article class="spotlight-item">
+<h3>4. Identify the methods for fabricating kicks</h3>
+<p>A <strong>kick</strong> is a <strong>single bend of less than 90°</strong> that changes the run's direction, usually to move the conduit off a wall or angle it toward a box. An offset has two bends; a kick has one.</p>
+<figure class="sg-fig">
+<svg viewBox="0 0 400 150" role="img" aria-label="A kick: the conduit runs straight, then one bend angles it away. The rise is measured from the original line to the end.">
+<path class="sg-pipe" d="M20 120 H200 L340 39"/>
+<line class="sg-thin" x1="200" y1="120" x2="365" y2="120" stroke-dasharray="5 4"/>
+<path class="sg-arrow" d="M240 120 A40 40 0 0 0 234.6 100"/>
+<text class="sg-accent-text sg-small" x="248" y="112">kick angle</text>
+<line class="sg-mark" x1="200" y1="106" x2="200" y2="134"/>
+<text class="sg-mark-text" x="200" y="146" text-anchor="middle">one bend</text>
+<path class="sg-dim" d="M358 39 V120 M352 39 H364 M352 120 H364"/>
+<text class="sg-text sg-small sg-bold" x="352" y="80" text-anchor="end">rise</text>
+</svg>
+</figure>
+<p>The three variables are the <strong>required rise</strong>, the <strong>bend location</strong> and the <strong>bend angle</strong>. Know any two and you can work out the third.</p>
+<ul>
+<li><strong>Measured rise method:</strong> put the arrow on the bend mark and bend a little at a time, measuring the rise at the reference point until it matches.</li>
+<li><strong>Multiplier method:</strong> choose the angle. The bend goes <em>multiplier × rise</em> back from the point where the full rise must be reached, the same trig as an offset.</li>
+</ul>
+</article>
+
+<!-- 5 -->
+<article class="spotlight-item">
+<h3>5. Quick reference</h3>
+<div class="sg-table-wrap"><table class="sg-table">
+<tbody>
+<tr><th>Offset</th><td>Two equal bends, opposite directions</td></tr>
+<tr><th>Kick</th><td>One bend under 90°</td></tr>
+<tr><th>Multiplier</th><td>csc θ = 1 ÷ sin θ</td></tr>
+<tr><th>Distance between bends</th><td>D = multiplier × rise</td></tr>
+<tr><th>Shrink</th><td>S = shrink constant × rise</td></tr>
+<tr><th>30°</th><td>Multiplier 2, shrink ¼″ per inch</td></tr>
+<tr><th>45°</th><td>Multiplier 1.41, shrink 3/8″ per inch</td></tr>
+<tr><th>22½°</th><td>Multiplier 2.61, shrink 3/16″ per inch</td></tr>
+<tr><th>Toward an obstruction</th><td>Add shrink to the measurement</td></tr>
+<tr><th>Dogleg</th><td>Bends out of plane; roll exactly 180°</td></tr>
+<tr><th>Kink</th><td>Flattened conduit; cut it out</td></tr>
+</tbody></table></div>
+</article>
+</div>

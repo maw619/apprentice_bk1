@@ -1124,3 +1124,19 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .breaker.completed .breaker-tape { filter: grayscale(1); }
 .completed-rows { margin-bottom: 22px; }
 #current-session { scroll-margin-top: 12px; }
+
+/* ── Study-guide additions (Conduit System Fabrication) ── */
+.sg-wall { fill: none; stroke: var(--accent); }
+.sg-wall-pvc { fill: none; stroke: var(--sg-neu); }
+.sg-pipe { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: butt; stroke-linejoin: round; }
+.sg-pipe-ghost { fill: none; stroke: var(--sg-neu); stroke-width: 8; stroke-linecap: butt; opacity: .35; }
+.sg-soil { fill: var(--sg-q-p); stroke: none; }
+.sg-water { fill: var(--sg-q-i); stroke: none; }
+.sg-dim { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.sg-mark { fill: none; stroke: var(--sg-pos); stroke-width: 2.5; }
+.sg-mark-text { fill: var(--sg-pos); font-size: 12px; font-weight: 700; }
+.sg-muted-text { fill: var(--muted); font-size: 12px; }
+.sg-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 8px 0 14px; }
+.sg-figs .sg-fig { margin: 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.sg-figs .sg-fig figcaption strong { color: var(--ink); }
+.sg-sym .sg-box { stroke: var(--muted); }

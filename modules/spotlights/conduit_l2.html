@@ -1,0 +1,140 @@
+<div class="study-guide">
+<h2>Lesson 2 Spotlight — Cutting and Threading Conduit</h2>
+<p class="spotlight-intro">Study notes for the lesson's 4 learning objectives, plus a quick-reference card. Textbook: Chapter 8, pages 125–137.</p>
+
+<!-- 1 -->
+<article class="spotlight-item">
+<h3>1. Identify the different types of tools that can be used to cut conduit</h3>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Tool</th><th>Best for</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><strong>Hacksaw</strong></td><td>EMT, RMC, IMC (any size by hand)</td><td>Use a fine blade so at least 3 teeth touch the wall: 32 TPI for thin EMT, 18–24 TPI for rigid. Cut on the push stroke.</td></tr>
+<tr><td><strong>Band saw</strong> (portable or stationary)</td><td>Fast, square cuts in metal conduit</td><td>Cleanest saw cut. Let the saw's weight do the work.</td></tr>
+<tr><td><strong>Pipe cutter</strong> (wheel cutter)</td><td>RMC and IMC</td><td>Rolls a wheel around the pipe and leaves a large inside burr that <em>must</em> be reamed. Tighten a little each turn.</td></tr>
+<tr><td><strong>Reciprocating saw</strong></td><td>Cutting in place, demolition</td><td>Fast but rough. Hard to get a square cut.</td></tr>
+<tr><td><strong>PVC cutter</strong> (ratchet shears)</td><td>Smaller PVC</td><td>Clean, burr-light cut. Larger PVC is cut with a saw or a PVC saw.</td></tr>
+<tr><td><strong>Threading machine cutter</strong></td><td>Cutting on the threading machine</td><td>The machine's built-in wheel cutter, so you can cut, ream and thread in one setup.</td></tr>
+<tr><td>Tubing cutter</td><td>EMT</td><td>Quick, square cuts on EMT. Ream afterward.</td></tr>
+</tbody></table></div>
+<p>Every cut leaves sharp edges and a <strong>burr</strong> that can strip conductor insulation during the pull. A <strong>conduit reamer</strong> (or a fish-tail/screwdriver reamer on EMT) removes it. The NEC requires cut ends to be <strong>reamed or otherwise finished</strong> (344.28, 342.28, 358.28).</p>
+<figure class="sg-fig">
+<svg viewBox="0 0 400 130" role="img" aria-label="Section view of a cut conduit end. Left: sharp burrs curl into the opening. Right: after reaming, the inside edge is smooth and chamfered.">
+<rect class="sg-band" x="20" y="30" width="140" height="10"/>
+<rect class="sg-band" x="20" y="80" width="140" height="10"/>
+<path class="sg-cflow-head" d="M150 40 L160 40 L160 52 Z M150 80 L160 80 L160 68 Z"/>
+<line class="sg-thin" x1="20" y1="60" x2="160" y2="60" stroke-dasharray="6 5"/>
+<text class="sg-mark-text" x="168" y="56">burr</text>
+<text class="sg-text sg-small sg-bold" x="90" y="112" text-anchor="middle">After cutting</text>
+<path class="sg-band" d="M230 30 H370 V34 L362 40 H230 Z M230 90 H370 V86 L362 80 H230 Z"/>
+<line class="sg-thin" x1="230" y1="60" x2="370" y2="60" stroke-dasharray="6 5"/>
+<text class="sg-text sg-small sg-bold" x="300" y="112" text-anchor="middle">After reaming</text>
+</svg>
+<figcaption>Section through the end of a conduit (walls shown top and bottom). Reaming removes the lip that would scrape the wire.</figcaption>
+</figure>
+<p class="sg-tip">Cut <strong>square</strong> (90° to the conduit). A crooked cut won't seat in a fitting and starts threads crooked.</p>
+</article>
+
+<!-- 2 -->
+<article class="spotlight-item">
+<h3>2. Distinguish between types of conduit that can be threaded</h3>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Conduit</th><th>Threadable?</th></tr></thead>
+<tbody>
+<tr><td>Rigid steel conduit (RMC)</td><td><strong>Yes</strong></td></tr>
+<tr><td>Rigid aluminum conduit</td><td><strong>Yes</strong></td></tr>
+<tr><td>Intermediate metal conduit (IMC)</td><td><strong>Yes</strong></td></tr>
+<tr><td>PVC-coated rigid metal conduit</td><td><strong>Yes</strong>, with dies and tools made for the coating (the coating is trimmed back first)</td></tr>
+<tr><td>EMT</td><td><strong>No</strong>. The wall is too thin. NEC 358.12 says EMT shall not be threaded.</td></tr>
+<tr><td>Rigid PVC conduit</td><td><strong>No</strong> (not field-threaded). Joined with solvent cement.</td></tr>
+<tr><td>FMC / LFMC</td><td><strong>No</strong>. Uses its own fittings.</td></tr>
+</tbody></table></div>
+<p>EMT is joined with <strong>set-screw</strong> (dry indoor) or <strong>compression</strong> (raintight / wet location) couplings and connectors.</p>
+</article>
+
+<!-- 3 -->
+<article class="spotlight-item">
+<h3>3. Recognize the characteristics of conduit threads</h3>
+<p>Threaded conduit uses <strong>NPT</strong>, National Pipe Thread (tapered). The threads get slightly smaller toward the end of the pipe, so they wedge tight as they're made up.</p>
+<figure class="sg-fig">
+<svg viewBox="0 0 420 160" role="img" aria-label="Side view of a threaded conduit end. The threaded section tapers smaller toward the end. An enlarged single thread shows a 60 degree angle.">
+<path class="sg-line" d="M20 30 H180 M20 100 H180 M330 40 V90"/>
+<path class="sg-thin" d="M20 26 Q14 65 20 104"/>
+<line class="sg-thin" x1="20" y1="40" x2="330" y2="40" stroke-dasharray="5 4"/>
+<line class="sg-thin" x1="20" y1="90" x2="330" y2="90" stroke-dasharray="5 4"/>
+<polyline class="sg-line" points="180,30 187.5,36.5 195,31 202.5,37.5 210,32 217.5,38.5 225,33 232.5,39.5 240,34 247.5,40.5 255,35 262.5,41.5 270,36 277.5,42.5 285,37 292.5,43.5 300,38 307.5,44.5 315,39 322.5,45.5 330,40"/>
+<polyline class="sg-line" points="180,100 187.5,93.5 195,99 202.5,92.5 210,98 217.5,91.5 225,97 232.5,90.5 240,96 247.5,89.5 255,95 262.5,88.5 270,94 277.5,87.5 285,93 292.5,86.5 300,92 307.5,85.5 315,91 322.5,84.5 330,90"/>
+<line class="sg-arrow" x1="180" y1="22" x2="330" y2="32"/>
+<text class="sg-accent-text sg-small" x="255" y="18" text-anchor="middle">taper ¾″ per foot</text>
+<polygon class="sg-tri" points="360,70 385,26.7 410,70"/>
+<text class="sg-text sg-bold" x="385" y="62" text-anchor="middle">60°</text>
+<text class="sg-muted-text" x="385" y="86" text-anchor="middle">one thread</text>
+<text class="sg-muted-text" x="100" y="124" text-anchor="middle">conduit</text>
+<text class="sg-muted-text" x="255" y="124" text-anchor="middle">threaded end (taper exaggerated)</text>
+</svg>
+</figure>
+<ul>
+<li><strong>60° thread angle.</strong></li>
+<li><strong>Taper of ¾ inch per foot</strong> on the diameter (1 in 16). That's only about 1/16″ per inch, too small to see, so it's exaggerated above.</li>
+<li>Threads per inch (TPI) depend on trade size:</li>
+</ul>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Trade size</th><th>Threads per inch</th></tr></thead>
+<tbody>
+<tr><td>½″ – ¾″</td><td>14</td></tr>
+<tr><td>1″ – 2″</td><td>11½</td></tr>
+<tr><td>2½″ – 6″</td><td>8</td></tr>
+</tbody></table></div>
+<ul>
+<li>Conduit ends have <strong>external (male)</strong> threads.</li>
+<li>Factory rigid couplings usually have <strong>straight (non-tapered) internal (female)</strong> threads.</li>
+<li>Correct thread length gives full engagement. Too short and the joint is weak. Too long (overthreaded) and bare steel is exposed past the fitting, where it rusts.</li>
+<li>NEC 344.28 / 342.28: field threads must be cut with a standard cutting die with a ¾″-per-foot taper. Running threads (straight threads cut far down the pipe) aren't allowed for connecting couplings (344.42).</li>
+</ul>
+</article>
+
+<!-- 4 -->
+<article class="spotlight-item">
+<h3>4. Identify the different types of threading tools</h3>
+<div class="sg-table-wrap"><table class="sg-table">
+<thead><tr><th>Tool</th><th>Function</th></tr></thead>
+<tbody>
+<tr><td><strong>Hand ratchet threader</strong></td><td>Ratcheting handle that turns a die head by hand (usually ½″–1¼″)</td></tr>
+<tr><td><strong>Power pony</strong></td><td>Portable powered drive that turns the die head (handheld, braced with a support arm)</td></tr>
+<tr><td><strong>Threading machine</strong></td><td>Stationary powered machine (e.g. a Ridgid 300/535 style) that holds and spins the pipe. Built-in cutter, reamer and die head.</td></tr>
+<tr><td><strong>Die</strong></td><td>Hardened cutting tooth that forms the external threads (a set of 4 or more per head)</td></tr>
+<tr><td><strong>Die head</strong></td><td>Holds the dies in position for one trade size (or is adjustable)</td></tr>
+<tr><td><strong>Pipe vise</strong></td><td>Clamps the conduit so it can't turn (yoke or chain vise, often on a tripod stand)</td></tr>
+<tr><td><strong>Oiler</strong></td><td>Supplies cutting oil to cool the die and carry away chips</td></tr>
+<tr><td><strong>Reamer</strong></td><td>Removes burrs and sharp edges inside the cut end</td></tr>
+</tbody></table></div>
+<h4>The threading sequence</h4>
+<ol class="sg-steps">
+<li>Secure in vise</li>
+<li>Cut square</li>
+<li>Ream</li>
+<li>Start die straight</li>
+<li>Thread with plenty of oil</li>
+<li>Back off, clean chips</li>
+<li>Check with a fitting</li>
+</ol>
+<p class="sg-tip"><strong>Thread length rule of thumb:</strong> thread until the end of the conduit is flush with the end of the dies (the small end of the die head). Keep cutting oil flowing the whole time. Dry threading tears the threads and dulls the dies.</p>
+</article>
+
+<!-- 5 -->
+<article class="spotlight-item">
+<h3>5. Quick reference</h3>
+<div class="sg-table-wrap"><table class="sg-table">
+<tbody>
+<tr><th>Reamer</th><td>Removes burrs after every cut</td></tr>
+<tr><th>Pipe cutter</th><td>Leaves the biggest inside burr</td></tr>
+<tr><th>Threadable</th><td>RMC (steel/aluminum), IMC, PVC-coated rigid</td></tr>
+<tr><th>Not threadable</th><td>EMT, PVC, FMC</td></tr>
+<tr><th>NPT</th><td>National Pipe Thread, tapered</td></tr>
+<tr><th>Thread angle</th><td>60°</td></tr>
+<tr><th>Taper</th><td>¾″ per foot (1:16)</td></tr>
+<tr><th>TPI</th><td>14 (½–¾″), 11½ (1–2″), 8 (2½″ and up)</td></tr>
+<tr><th>Die / die head</th><td>Cuts the threads / holds the dies</td></tr>
+<tr><th>Power pony</th><td>Portable powered threader</td></tr>
+</tbody></table></div>
+</article>
+</div>
